@@ -43,9 +43,8 @@
         <div class="mt-4">
             <x-input-label for="role" :value="__('Role')" />
             <select id="role" name="role" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                <option value="comum">{{ __('Common') }}</option>
-                <option value="fotografo">{{ __('Photographer') }}</option>
-                <option value="admin">{{ __('Admin') }}</option>
+                <option value="common">{{ __('Comum') }}</option>
+                <option value="photographer">{{ __('Fotógrafo') }}</option>
             </select>
         </div>
 

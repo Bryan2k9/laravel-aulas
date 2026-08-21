@@ -49,7 +49,6 @@
                             Ver perfil
                         </x-dropdown-link>
 
-<<<<<<< HEAD
                         {{-- Sair --}}
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
@@ -58,30 +57,16 @@
                                 :href="route('logout')"
                                 onclick="event.preventDefault(); this.closest('form').submit();">
                                 {{ __('Sair') }}
-=======
-                        <!-- Logout -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                onclick="event.preventDefault(); this.closest('form').submit();">
-                                Sair
->>>>>>> f5588826659e78b5bd5d5a1282721e94687f85cb
                             </x-dropdown-link>
                         </form>
 
                     </x-slot>
 
                 </x-dropdown>
-<<<<<<< HEAD
 
             </div>
 
 
-=======
-            </div>
-
->>>>>>> f5588826659e78b5bd5d5a1282721e94687f85cb
             <!-- Logo centralizado -->
             <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <a href="{{ route('dashboard') }}">
