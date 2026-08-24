@@ -17,6 +17,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [PhotoController::class, 'index'])->name('dashboard');
     Route::post('/photos', [PhotoController::class, 'store'])->name('photos.store');
+    
+    Route::post('/dashboard', [PhotoController::class, 'like'])->name('photos.like');
 });
 
 require __DIR__ . '/auth.php';

@@ -10,7 +10,14 @@ class PhotoController extends Controller
 {
     public function index()
     {
-        $photos = Photo::with('user')->latest()->paginate(9);
+        $photos = Photo::with('user')
+            ->withCount('likes')
+            ->withExists(['likes as liked_by_user' => function ($query) {
+                $query->where('user_id', auth()->id());
+            }])
+            ->latest()
+            ->paginate(9);
+
         return view('dashboard', compact('photos'));
     }
 
@@ -33,5 +40,16 @@ class PhotoController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Photo uploaded successfully.');
+    }
+
+    public function like(Request $request)
+    {
+        $photo = Photo::findOrFail($request->input('photo_id'));
+        $user = auth()->user();
+
+        if ($user->like($photo))
+            return redirect()->back()->with('success', 'Photo liked successfully.');
+        else
+            return redirect()->back()->with('success', 'You unliked the photo.');
     }
 }
